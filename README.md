@@ -12,7 +12,11 @@ La plataforma permite consultar productos, explorar categorías, gestionar favor
 
 🌐 **Sitio en producción:** [tiendapueblo.com.ar](https://tiendapueblo.com.ar)
 
+![Tienda Pueblo en escritorio](fotos/tienda-desktop.png)
 ---
+<p align="center">
+  <img src="fotos/tienda-mobile.jpeg" alt="Tienda Pueblo en dispositivos móviles" width="220">
+</p>
 
 ## 📋 Tabla de contenidos
 
@@ -86,6 +90,8 @@ La plataforma permite consultar productos, explorar categorías, gestionar favor
 El proyecto incorpora un panel independiente (`admin.html`) desarrollado para facilitar la gestión cotidiana del catálogo sin necesidad de editar manualmente el código fuente.
 
 Su objetivo es permitir que el propietario del comercio pueda adelantar las tareas de actualización de productos, mientras la publicación definitiva permanece bajo supervisión de la desarrolladora.
+
+![Panel de administración](fotos/admin-panel.png)
 
 ### Funcionalidades
 
