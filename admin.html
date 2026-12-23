@@ -2,1302 +2,2023 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Tienda Pueblo · Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
     <style>
       :root {
-        --verde-pueblo: #1a5d37;
-        --verde-hover: #2d6a4f;
-        --fondo-suave: #f8faf9;
+        --v: #1a5d37;
+        --v2: #2d6a4f;
+        --bg: #f6f8f7;
+        --bd: #dde3e0;
+        --tx: #1f2937;
+        --mu: #64706a;
+        --red: #b42318;
+        --amb: #92580a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
       }
       body {
-        background-color: var(--fondo-suave);
-        color: #1f2937;
-        font-family:
-          system-ui,
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          14px/1.45 system-ui,
           -apple-system,
-          BlinkMacSystemFont,
           "Segoe UI",
           Roboto,
           sans-serif;
       }
-      .bg-pueblo {
-        background-color: var(--verde-pueblo);
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #fff;
+        border-bottom: 1px solid var(--bd);
       }
-      .bg-pueblo:hover {
-        background-color: var(--verde-hover);
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 12px 16px;
       }
-      .text-pueblo {
-        color: var(--verde-pueblo);
+      .bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
       }
-      .border-pueblo {
-        border-color: var(--verde-pueblo);
+      h1 {
+        font-size: 17px;
+        margin: 0;
+        color: var(--v);
+        margin-right: auto;
       }
-      .ring-pueblo:focus {
-        outline: none;
-        border-color: var(--verde-pueblo);
-        box-shadow: 0 0 0 3px rgba(26, 93, 55, 0.14);
+      h2 {
+        font-size: 16px;
+        margin: 0 0 12px;
       }
-
-      /* Switch minimalista verde */
-      .switch-tp {
-        position: relative;
+      button,
+      .btn,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      .btn {
         display: inline-block;
-        width: 38px;
-        height: 22px;
-        flex-shrink: 0;
-      }
-      .switch-tp input {
-        opacity: 0;
-        width: 0;
-        height: 0;
-      }
-      .slider-tp {
-        position: absolute;
+        background: #fff;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        padding: 8px 12px;
         cursor: pointer;
-        inset: 0;
-        background-color: #d1d5db;
-        transition: 0.2s ease;
-        border-radius: 9999px;
+        font-weight: 600;
       }
-      .slider-tp:before {
+      button:hover,
+      .btn:hover {
+        border-color: var(--v);
+      }
+      .pri {
+        background: var(--v);
+        border-color: var(--v);
+        color: #fff;
+      }
+      .pri:hover {
+        background: var(--v2);
+      }
+      .del {
+        color: var(--red);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .file {
         position: absolute;
-        content: "";
-        height: 16px;
-        width: 16px;
-        left: 3px;
-        bottom: 3px;
-        background-color: white;
-        transition: 0.2s ease;
-        border-radius: 50%;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        width: 1px;
+        height: 1px;
+        opacity: 0;
       }
-      input:checked + .slider-tp {
-        background-color: var(--verde-pueblo);
+      .file:focus-visible + label,
+      :focus-visible {
+        outline: 3px solid #7bb795;
+        outline-offset: 1px;
       }
-      input:checked + .slider-tp:before {
-        transform: translateX(16px);
+      input[type="text"],
+      input[type="search"],
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        padding: 8px 10px;
+        background: #fff;
       }
-
-      /* Scrollbar discreto */
-      ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
+      .card {
+        background: #fff;
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 12px;
       }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 9999px;
+      .note {
+        background: #fff8e6;
+        border-color: #f0d58c;
       }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
+      .filters {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 8px;
+      }
+      .mu {
+        color: var(--mu);
+        font-size: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .tbl {
+        background: #fff;
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        overflow-x: auto;
+      }
+      th {
+        text-align: left;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--mu);
+        background: #fafcfb;
+      }
+      th,
+      td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--bd);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .prod {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        min-width: 240px;
+      }
+      .thumb {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex: none;
+        font-size: 10px;
+        color: var(--mu);
+        background: #fff;
+        text-align: center;
+      }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .price {
+        width: 105px !important;
+      }
+      input.bad {
+        border-color: var(--red) !important;
+        background: #fef3f2 !important;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 99px;
+        padding: 1px 7px;
+        margin: 2px 4px 0 0;
+        background: #eef2f0;
+      }
+      .tag.r {
+        background: #fee4e2;
+        color: var(--red);
+      }
+      .tag.a {
+        background: #fef0c7;
+        color: var(--amb);
+      }
+      .tag.g {
+        background: #dcfae6;
+        color: var(--v);
+      }
+      td input[type="checkbox"],
+      .chk input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--v);
+      }
+      .acc {
+        white-space: nowrap;
+        text-align: right;
+      }
+      dialog {
+        border: 0;
+        border-radius: 14px;
+        padding: 0;
+        width: min(680px, 96vw);
+        max-height: 92vh;
+        box-shadow: 0 20px 60px #0004;
+      }
+      dialog::backdrop {
+        background: #0007;
+      }
+      .dlg {
+        padding: 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      label.f {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mu);
+      }
+      label.f > input,
+      label.f > select,
+      label.f > textarea {
+        margin-top: 3px;
+        font-weight: 400;
+        color: var(--tx);
+        font-size: 14px;
+      }
+      .chk {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        font-weight: 600;
+      }
+      .err {
+        background: #fef3f2;
+        color: var(--red);
+        border: 1px solid #fecdca;
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-bottom: 10px;
+        white-space: pre-line;
+      }
+      .foot {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      #prev {
+        width: 110px;
+        height: 110px;
+      }
+      #picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
+        max-height: 55vh;
+        overflow: auto;
+        margin-top: 10px;
+      }
+      #picker button {
+        padding: 6px;
+        font-size: 11px;
+        font-weight: 400;
+        overflow-wrap: anywhere;
+      }
+      #picker img {
+        width: 100%;
+        height: 80px;
+        object-fit: contain;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 18px;
+        background: #111827;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 16px;
+        max-width: 92vw;
+        z-index: 20;
+      }
+      #toast.e {
+        background: var(--red);
+      }
+      @media (max-width: 760px) {
+        header {
+          position: sticky;
+          top: 0;
+        }
+        header .wrap {
+          padding: 10px 12px;
+        }
+        header .bar {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        header h1 {
+          grid-column: 1 / -1;
+          margin: 0 0 2px;
+          font-size: 16px;
+        }
+        header .btn,
+        header button {
+          min-height: 44px;
+          width: 100%;
+          padding: 8px;
+          text-align: center;
+          font-size: 12px;
+          line-height: 1.25;
+        }
+        #bExp {
+          grid-column: 1 / -1;
+        }
+        main.wrap {
+          padding: 12px;
+        }
+        .card {
+          padding: 12px;
+          border-radius: 10px;
+        }
+        .filters,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .filters {
+          gap: 10px;
+        }
+        .filters input,
+        .filters select {
+          min-height: 44px;
+          font-size: 16px;
+        }
+        #panel > .card > .bar {
+          align-items: stretch;
+        }
+        #stats {
+          width: 100%;
+        }
+        #bReset {
+          width: 100%;
+          min-height: 42px;
+        }
+        .tbl {
+          background: none;
+          border: 0;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+        thead {
+          display: none;
+        }
+        tr {
+          background: #fff;
+          border: 1px solid var(--bd);
+          border-radius: 12px;
+          margin-bottom: 10px;
+          padding: 4px;
+        }
+        td {
+          border: 0 !important;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 10px;
+          padding: 5px 8px;
+        }
+        td:first-child {
+          justify-content: flex-start;
+          padding: 8px;
+        }
+        td:first-child::before,
+        td.acc::before {
+          display: none;
+        }
+        td.acc {
+          justify-content: flex-end;
+          border-top: 1px solid var(--bd) !important;
+          margin-top: 4px;
+          padding-top: 8px;
+        }
+        td.acc button {
+          min-height: 40px;
+          flex: 1;
+        }
+        td::before {
+          content: attr(data-l);
+          font-size: 12px;
+          color: var(--mu);
+          font-weight: 600;
+        }
+        .prod {
+          min-width: 0;
+        }
+        .price {
+          width: min(56%, 180px) !important;
+          min-height: 40px;
+          font-size: 16px;
+        }
+        td input[type="checkbox"] {
+          width: 22px;
+          height: 22px;
+        }
+        dialog {
+          width: calc(100% - 20px);
+          max-width: none;
+          max-height: calc(100dvh - 20px);
+          margin: auto;
+          border-radius: 12px;
+        }
+        .dlg {
+          padding: 14px;
+          overflow-y: auto;
+          max-height: calc(100dvh - 20px);
+        }
+        .dlg .bar {
+          gap: 10px;
+        }
+        .chk {
+          min-height: 38px;
+        }
+        .foot {
+          position: sticky;
+          bottom: -14px;
+          margin: 16px -14px -14px;
+          padding: 10px 14px;
+          background: #fff;
+          border-top: 1px solid var(--bd);
+        }
+        .foot button {
+          min-height: 44px;
+          flex: 1;
+        }
+        #picker {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          max-height: 48dvh;
+        }
       }
     </style>
   </head>
-  <body class="min-h-screen flex flex-col">
-    <!-- Barra superior minimalista -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
-      <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3"
-      >
-        <div class="flex items-center gap-3 min-w-0">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#1a5d37] shrink-0"></span>
-          <span class="font-bold text-gray-900 tracking-tight truncate"
-            >Tienda Pueblo</span
-          >
-          <span class="text-gray-300 hidden sm:inline">/</span>
-          <span class="text-sm font-medium text-[#1a5d37] hidden sm:inline"
-            >Admin</span
-          >
-          <span
-            class="text-xs sm:text-sm text-gray-500 bg-[#f8faf9] border border-gray-200 px-2.5 py-0.5 rounded-full whitespace-nowrap"
-          >
-            Hola Matias
-          </span>
-          <button
-            type="button"
-            onclick="abrirAyuda()"
-            title="Guía rápida"
-            class="w-6 h-6 rounded-full border border-gray-300 text-xs font-semibold text-gray-500 hover:border-[#1a5d37] hover:text-[#1a5d37] transition flex items-center justify-center shrink-0"
-          >
-            ?
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <label
-            title="Elegí la carpeta fotos del proyecto para ver las miniaturas"
-            class="inline-flex items-center px-3 py-2 rounded-lg text-xs font-medium text-gray-600 bg-white border border-gray-200 hover:border-[#1a5d37] hover:text-[#1a5d37] cursor-pointer transition"
-          >
-            Carpeta fotos
-            <input
-              id="input-carpeta-fotos"
-              type="file"
-              webkitdirectory
-              directory
-              multiple
-              accept="image/*"
-              class="hidden"
-              onchange="cargarCarpetaFotosLocal(event)"
-            />
-          </label>
-
-          <label
-            class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:border-[#1a5d37] hover:text-[#1a5d37] cursor-pointer transition"
-          >
-            Cargar productos.js
-            <input
-              id="input-cargar-js"
-              type="file"
-              accept=".js,.txt"
-              class="hidden"
-              onchange="importarProductosJS(event)"
-            />
-          </label>
-
-          <button
-            type="button"
-            onclick="abrirModalProducto(null)"
-            class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-pueblo transition shadow-xs"
-          >
-            + Nuevo Producto
-          </button>
-
-          <button
-            type="button"
-            onclick="exportarProductosJS()"
-            class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-[#1a5d37] bg-[#f8faf9] border border-[#1a5d37]/30 hover:bg-[#1a5d37]/5 transition"
-          >
-            Descargar productos.js
-          </button>
-        </div>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <h1>Tienda Pueblo · Admin</h1>
+        <input class="file" type="file" id="fJs" accept=".js" /><label
+          class="btn"
+          for="fJs"
+          >Importar productos.js</label
+        >
+        <input
+          class="file"
+          type="file"
+          id="fDir"
+          webkitdirectory
+          multiple
+        /><label
+          class="btn"
+          for="fDir"
+          title="Opcional: elegí la carpeta fotos de la tienda"
+          >Vincular carpeta fotos</label
+        >
+        <button id="bNew" disabled>+ Nuevo producto</button>
+        <button id="bExp" class="pri" disabled>Exportar productos.js</button>
       </div>
     </header>
 
-    <!-- Estado vacío inicial -->
-    <main id="vista-vacia" class="flex-1 flex items-center justify-center p-6">
-      <div
-        class="bg-white border border-gray-200 rounded-2xl max-w-md w-full p-8 text-center shadow-xs"
-      >
-        <div
-          class="w-12 h-12 rounded-xl bg-[#1a5d37]/10 text-[#1a5d37] mx-auto mb-4 flex items-center justify-center"
-        >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-            />
-          </svg>
-        </div>
-        <h1 class="text-lg font-bold text-gray-900 mb-1.5">Hola Matias</h1>
-        <p class="text-sm text-gray-500 mb-6">
-          Cargá tu archivo
-          <span class="font-medium text-gray-700">productos.js</span> para ver
-          el catálogo, cambiar precios, stock o agregar productos.
+    <main class="wrap">
+      <div id="saveErr" class="err" hidden></div>
+      <div id="recover" class="card note" hidden>
+        <p id="recTxt"></p>
+        <button class="pri" id="bRec">Recuperar trabajo guardado</button>
+        <button class="del" id="bDrop">Descartarlo</button>
+      </div>
+      <div id="empty" class="card">
+        <h2>Hola Matias</h2>
+        <p>
+          Para empezar, tocá <b>Importar productos.js</b> y elegí el archivo
+          actual de la tienda. El original no se modifica: los cambios se
+          guardan en este navegador hasta que exportes un archivo nuevo.
         </p>
-        <label
-          class="w-full inline-flex justify-center items-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-pueblo cursor-pointer transition"
-        >
-          Cargar productos.js
-          <input
-            type="file"
-            accept=".js,.txt"
-            class="hidden"
-            onchange="importarProductosJS(event)"
-          />
-        </label>
       </div>
-    </main>
-
-    <!-- Panel principal de gestión -->
-    <main
-      id="vista-panel"
-      class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 hidden"
-    >
-      <!-- Métricas mínimas -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-        <div class="bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div class="text-xs text-gray-400">Productos</div>
-          <div id="stat-total" class="text-xl font-bold text-gray-900 mt-0.5">
-            0
+      <div id="panel" hidden>
+        <div class="card">
+          <div class="filters">
+            <input
+              type="search"
+              id="q"
+              placeholder="Buscar por nombre o ID"
+              aria-label="Buscar"
+            />
+            <select id="fCat" aria-label="Categoría"></select>
+            <select id="fEst" aria-label="Estado">
+              <option value="">Todos los estados</option>
+              <option value="sin">Sin stock</option>
+              <option value="con">Con stock</option>
+              <option value="of">En oferta</option>
+              <option value="nu">Nuevos</option>
+              <option value="pc">Precio a consultar</option>
+              <option value="rev">Para revisar</option>
+              <option value="ch">Modificados sin exportar</option>
+            </select>
           </div>
+          <p class="bar mu" style="margin: 10px 0 0">
+            <span id="stats" style="margin-right: auto"></span
+            ><button id="bReset" class="del">
+              Descartar todos los cambios
+            </button>
+          </p>
         </div>
-        <div class="bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div class="text-xs text-gray-400">Con stock</div>
-          <div id="stat-stock" class="text-xl font-bold text-[#1a5d37] mt-0.5">
-            0
-          </div>
-        </div>
-        <div class="bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div class="text-xs text-gray-400">Sin stock</div>
-          <div
-            id="stat-agotados"
-            class="text-xl font-bold text-gray-700 mt-0.5"
-          >
-            0
-          </div>
-        </div>
-        <div class="bg-white border border-gray-200 rounded-xl px-4 py-3">
-          <div class="text-xs text-gray-400">En oferta</div>
-          <div id="stat-ofertas" class="text-xl font-bold text-gray-700 mt-0.5">
-            0
-          </div>
-        </div>
-      </div>
-
-      <!-- Filtros -->
-      <div
-        class="bg-white border border-gray-200 rounded-xl p-3.5 mb-5 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between"
-      >
-        <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
-          <input
-            id="filtro-buscar"
-            type="text"
-            oninput="renderizarLista()"
-            placeholder="Buscar por nombre o ID (ej. HOG24)..."
-            class="flex-1 px-3.5 py-2 text-sm bg-[#f8faf9] border border-gray-200 rounded-lg ring-pueblo"
-          />
-          <select
-            id="filtro-categoria"
-            onchange="renderizarLista()"
-            class="px-3.5 py-2 text-sm bg-[#f8faf9] border border-gray-200 rounded-lg ring-pueblo text-gray-700"
-          >
-            <option value="TODAS">Todas las categorías</option>
-          </select>
-          <select
-            id="filtro-estado"
-            onchange="renderizarLista()"
-            class="px-3.5 py-2 text-sm bg-[#f8faf9] border border-gray-200 rounded-lg ring-pueblo text-gray-700"
-          >
-            <option value="TODOS">Todos los estados</option>
-            <option value="CON_STOCK">Con stock</option>
-            <option value="SIN_STOCK">Agotados</option>
-            <option value="OFERTA">En oferta</option>
-            <option value="NUEVO">Nuevos</option>
-          </select>
-        </div>
-
-        <div
-          class="flex items-center justify-between sm:justify-end gap-3 text-xs text-gray-500"
-        >
-          <span id="contador-filtrados">0 resultados</span>
-          <button
-            type="button"
-            onclick="limpiarCatalogoLocal()"
-            class="text-gray-400 hover:text-red-600 transition underline"
-          >
-            Limpiar sesión
-          </button>
-        </div>
-      </div>
-
-      <!-- Tabla de productos con miniaturas -->
-      <div
-        class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-xs"
-      >
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
+        <div class="tbl">
+          <table>
             <thead>
-              <tr
-                class="border-b border-gray-200 bg-[#f8faf9] text-[11px] font-semibold uppercase tracking-wider text-gray-500"
-              >
-                <th class="py-3 px-4">Producto</th>
-                <th class="py-3 px-3">Precio</th>
-                <th class="py-3 px-3">Anterior</th>
-                <th class="py-3 px-2 text-center">Stock</th>
-                <th class="py-3 px-2 text-center">Oferta</th>
-                <th class="py-3 px-2 text-center">Nuevo</th>
-                <th class="py-3 px-2 text-center">Envío</th>
-                <th class="py-3 px-4 text-right">Acciones</th>
+              <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Anterior</th>
+                <th>Stock</th>
+                <th>Oferta</th>
+                <th></th>
               </tr>
             </thead>
-            <tbody
-              id="cuerpo-tabla"
-              class="divide-y divide-gray-100 text-sm"
-            ></tbody>
+            <tbody id="rows"></tbody>
           </table>
         </div>
       </div>
     </main>
 
-    <!-- Modal Crear / Editar Producto -->
-    <div
-      id="modal-producto"
-      class="fixed inset-0 bg-black/40 hidden z-50 items-center justify-center p-4"
-    >
-      <div
-        class="bg-white border border-gray-200 rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 shadow-xl"
-      >
-        <div
-          class="flex items-center justify-between pb-4 border-b border-gray-100"
-        >
-          <h2 id="modal-titulo" class="text-base font-bold text-gray-900">
-            Nuevo producto
-          </h2>
-          <button
-            type="button"
-            onclick="cerrarModalProducto()"
-            class="text-gray-400 hover:text-gray-700 text-xl leading-none"
-          >
-            &times;
-          </button>
-        </div>
-
-        <form
-          id="form-producto"
-          onsubmit="guardarProducto(event)"
-          class="mt-4 space-y-4"
-        >
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-gray-600 mb-1"
-                >Categoría</label
-              >
-              <select
-                id="prod-cat"
-                onchange="sugerirIDYFoto()"
-                class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo"
-              ></select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-gray-600 mb-1"
-                >ID / Código</label
-              >
-              <input
-                id="prod-id"
-                type="text"
-                required
-                class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo uppercase"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-gray-600 mb-1"
-                >Ruta de foto</label
-              >
-              <input
-                id="prod-foto"
-                type="text"
-                required
-                oninput="actualizarPreviewModal()"
-                class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-gray-600 mb-1"
-              >Nombre del producto</label
-            >
-            <input
-              id="prod-nombre"
+    <dialog id="dEdit">
+      <form class="dlg" id="form" novalidate>
+        <h2 id="eTitle"></h2>
+        <div class="err" id="eErr" hidden></div>
+        <div class="grid">
+          <label class="f">Categoría<select id="eCat"></select></label>
+          <label class="f"
+            >ID<input type="text" id="eId" autocomplete="off"
+          /></label>
+          <label class="f full"
+            >Nombre<input type="text" id="eNom" autocomplete="off"
+          /></label>
+          <label class="f"
+            >Precio ($)<input
               type="text"
-              required
-              placeholder="Ej. PAVA ELÉCTRICA ACERO INOXIDABLE"
-              class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo"
-            />
+              id="ePre"
+              inputmode="decimal"
+              autocomplete="off"
+          /></label>
+          <label class="f"
+            >Precio anterior, tachado ($)<input
+              type="text"
+              id="eAnt"
+              inputmode="decimal"
+              autocomplete="off"
+          /></label>
+          <div class="full bar">
+            <label class="chk"
+              ><input type="checkbox" id="eStock" /> Hay stock</label
+            >
+            <label class="chk"><input type="checkbox" id="eOf" /> Oferta</label>
+            <label class="chk"><input type="checkbox" id="eNu" /> Nuevo</label>
+            <label class="chk"
+              ><input type="checkbox" id="eEnv" /> Envío gratis</label
+            >
+            <label class="chk"
+              ><input type="checkbox" id="ePc" /> Precio a consultar</label
+            >
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-gray-600 mb-1"
-                >Precio ($)</label
-              >
-              <input
-                id="prod-precio"
-                type="number"
-                min="0"
-                step="1"
-                required
-                class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-gray-600 mb-1"
-                >Precio anterior tachado ($)</label
-              >
-              <input
-                id="prod-precio-ant"
-                type="number"
-                min="0"
-                step="1"
-                value="0"
-                class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo"
-              />
-            </div>
+          <div class="full mu">
+            La tienda solo tacha el precio anterior si el producto está en
+            oferta. El cartel de envío gratis no se muestra en una oferta con
+            precio tachado.
           </div>
-
-          <!-- Conversor automático a WebP + miniatura de guía -->
-          <div class="border border-gray-200 rounded-xl p-3.5 bg-[#f8faf9]">
-            <div class="flex flex-col sm:flex-row gap-4 items-center">
+          <div class="full bar" style="align-items: flex-start">
+            <div class="thumb" id="prev"></div>
+            <div style="flex: 1; min-width: 220px">
+              <label class="f"
+                >Ruta de la foto<input
+                  type="text"
+                  id="eFoto"
+                  autocomplete="off"
+              /></label>
+              <div class="bar" style="margin-top: 8px">
+                <input
+                  class="file"
+                  type="file"
+                  id="fImg"
+                  accept="image/*"
+                /><label class="btn" for="fImg"
+                  >Elegir foto de la computadora</label
+                >
+                <button type="button" id="bPick">
+                  Ver fotos de la carpeta
+                </button>
+                <button type="button" id="bWebp" hidden>
+                  Descargar copia .webp
+                </button>
+              </div>
               <div
-                class="w-20 h-20 rounded-xl bg-white border border-gray-200 flex items-center justify-center overflow-hidden shrink-0"
-              >
-                <img
-                  id="modal-foto-preview"
-                  src=""
-                  alt="Vista previa"
-                  class="w-full h-full object-contain hidden"
-                />
-                <span
-                  id="modal-foto-placeholder"
-                  class="text-[11px] text-gray-400 text-center px-1"
-                  >Sin foto</span
-                >
-              </div>
-              <div class="flex-1 space-y-1.5 text-center sm:text-left">
-                <div class="text-xs font-semibold text-gray-800">
-                  Foto del producto (se convierte sola a .webp)
-                </div>
-                <p class="text-[11px] text-gray-500">
-                  Subí una foto y se descarga optimizada en
-                  <span
-                    id="texto-archivo-webp"
-                    class="font-semibold text-[#1a5d37]"
-                    >.webp</span
-                  >
-                  para guardar en su carpeta.
-                </p>
-                <label
-                  class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-gray-300 hover:border-[#1a5d37] text-gray-700 cursor-pointer transition mt-1"
-                >
-                  Elegir imagen y convertir a .webp
-                  <input
-                    type="file"
-                    accept="image/*"
-                    class="hidden"
-                    onchange="convertirImagenAWebp(event)"
-                  />
-                </label>
-              </div>
+                class="mu"
+                id="fotoMsg"
+                role="status"
+                style="margin-top: 6px"
+              ></div>
             </div>
           </div>
-
-          <!-- Descripción con botón + Viñeta • -->
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-xs font-medium text-gray-600"
-                >Descripción</label
-              >
-              <button
-                type="button"
-                onclick="insertarVineta()"
-                class="text-xs font-semibold text-[#1a5d37] hover:underline"
-              >
-                + Viñeta •
-              </button>
-            </div>
-            <textarea
-              id="prod-desc"
-              rows="4"
-              placeholder="Escribí los detalles del producto..."
-              class="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg bg-[#f8faf9] ring-pueblo"
-            ></textarea>
+          <label class="f full"
+            >Descripción<textarea id="eDesc" rows="6"></textarea>
+          </label>
+          <div class="full">
+            <button type="button" id="bVin">+ Viñeta •</button>
           </div>
+          <div class="full grid" id="extra"></div>
+        </div>
+        <div class="foot">
+          <button type="button" id="bCancel">Cancelar</button
+          ><button class="pri">Guardar producto</button>
+        </div>
+      </form>
+    </dialog>
 
-          <!-- Estados rápidos -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-            <label
-              class="flex items-center justify-between bg-[#f8faf9] border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-700"
-            >
-              <span>Stock</span>
-              <span class="switch-tp"
-                ><input id="prod-stock" type="checkbox" checked /><span
-                  class="slider-tp"
-                ></span
-              ></span>
-            </label>
-            <label
-              class="flex items-center justify-between bg-[#f8faf9] border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-700"
-            >
-              <span>Oferta</span>
-              <span class="switch-tp"
-                ><input id="prod-oferta" type="checkbox" /><span
-                  class="slider-tp"
-                ></span
-              ></span>
-            </label>
-            <label
-              class="flex items-center justify-between bg-[#f8faf9] border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-700"
-            >
-              <span>Nuevo</span>
-              <span class="switch-tp"
-                ><input id="prod-nuevo" type="checkbox" /><span
-                  class="slider-tp"
-                ></span
-              ></span>
-            </label>
-            <label
-              class="flex items-center justify-between bg-[#f8faf9] border border-gray-200 rounded-lg px-3 py-2 text-xs font-medium text-gray-700"
-            >
-              <span>Envío gratis</span>
-              <span class="switch-tp"
-                ><input id="prod-envio" type="checkbox" /><span
-                  class="slider-tp"
-                ></span
-              ></span>
-            </label>
-          </div>
-
-          <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
-            <button
-              type="button"
-              onclick="cerrarModalProducto()"
-              class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition"
-            >
-              Cancelar
-            </button>
-            <button
-              type="submit"
-              class="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-pueblo transition"
-            >
-              Guardar producto
-            </button>
-          </div>
-        </form>
+    <dialog id="dPick">
+      <div class="dlg">
+        <h2>Fotos de la carpeta vinculada</h2>
+        <input
+          type="search"
+          id="pq"
+          placeholder="Filtrar por nombre o carpeta"
+        />
+        <div id="picker"></div>
+        <div class="foot">
+          <button type="button" id="pClose">Cerrar</button>
+        </div>
       </div>
-    </div>
+    </dialog>
 
-    <!-- Modal Ayuda Simple -->
-    <div
-      id="modal-ayuda"
-      class="fixed inset-0 bg-black/40 hidden z-50 items-center justify-center p-4"
-    >
-      <div
-        class="bg-white border border-gray-200 rounded-2xl max-w-md w-full p-6 shadow-xl"
-      >
+    <dialog id="dAsk">
+      <div class="dlg">
+        <h2 id="aTitle"></h2>
         <div
-          class="flex items-center justify-between pb-3 border-b border-gray-100"
-        >
-          <h3 class="text-base font-bold text-gray-900">Cómo usar el panel</h3>
-          <button
-            type="button"
-            onclick="cerrarAyuda()"
-            class="text-gray-400 hover:text-gray-700 text-xl leading-none"
-          >
-            &times;
-          </button>
-        </div>
-        <ol
-          class="mt-4 space-y-3 text-sm text-gray-600 list-decimal list-inside"
-        >
-          <li>
-            Tocá <strong class="text-gray-800">Cargar productos.js</strong> y
-            elegí el archivo actual.
-          </li>
-          <li>
-            Editá precios, encendé o apagá
-            <strong class="text-gray-800">Stock / Oferta / Nuevo</strong>, o
-            agregá productos nuevos.
-          </li>
-          <li>
-            Tocá <strong class="text-gray-800">Descargar productos.js</strong> y
-            guardalo junto con las fotos
-            <strong class="text-gray-800">.webp</strong> nuevas para subirlo a
-            la web.
-          </li>
-        </ol>
-        <div class="mt-5 text-right">
-          <button
-            type="button"
-            onclick="cerrarAyuda()"
-            class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-pueblo transition"
-          >
-            Entendido
-          </button>
+          id="aBody"
+          style="white-space: pre-line; overflow-wrap: anywhere"
+        ></div>
+        <div class="foot">
+          <button type="button" id="aNo">Cancelar</button
+          ><button type="button" id="aYes" class="pri">Aceptar</button>
         </div>
       </div>
-    </div>
+    </dialog>
 
-    <!-- Toast discreto -->
-    <div
-      id="toast"
-      class="fixed bottom-5 right-5 bg-gray-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"
-    ></div>
+    <div id="toast" role="status" hidden></div>
 
     <script>
-      const CATEGORIAS = [
-        {
-          code: "AURICULARES",
-          label: "Auriculares",
-          prefix: "AUR",
-          folder: "fotos/AURICULARES",
-        },
-        {
-          code: "BELLEZA",
-          label: "Belleza",
-          prefix: "BEL",
-          folder: "fotos/BELLEZA",
-        },
-        {
-          code: "CARGADORES",
-          label: "Cargadores",
-          prefix: "CAR",
-          folder: "fotos/CARGADORES",
-        },
-        {
-          code: "ACCESORIOS_CELULARES",
-          label: "Accesorios Celulares",
-          prefix: "ACC",
-          folder: "fotos/ACCESORIOSCELULARES",
-        },
-        {
-          code: "CABLES",
-          label: "Cables",
-          prefix: "CAB",
-          folder: "fotos/CABLES",
-        },
-        {
-          code: "CELULARES",
-          label: "Celulares",
-          prefix: "CEL",
-          folder: "fotos/CELULARES",
-        },
-        { code: "DECO", label: "Deco", prefix: "DEC", folder: "fotos/DECO" },
-        {
-          code: "FUNDAS",
-          label: "Fundas",
-          prefix: "FUN",
-          folder: "fotos/FUNDAS",
-        },
-        {
-          code: "DEPORTIVO",
-          label: "Deportivo",
-          prefix: "DEP",
-          folder: "fotos/DEPORTIVO",
-        },
-        { code: "HOGAR", label: "Hogar", prefix: "HOG", folder: "fotos/HOGAR" },
-        {
-          code: "INFORMÁTICA",
-          label: "Informática",
-          prefix: "INF",
-          folder: "fotos/INFORMÁTICA",
-        },
-        {
-          code: "JUGUETES",
-          label: "Juguetes",
-          prefix: "JUG",
-          folder: "fotos/JUGUETES",
-        },
-        {
-          code: "LIBRERIA",
-          label: "Librería",
-          prefix: "LIB",
-          folder: "fotos/LIBRERIA",
-        },
-        {
-          code: "MICROFONOS",
-          label: "Micrófonos",
-          prefix: "MIC",
-          folder: "fotos/MICROFONOS",
-        },
-        {
-          code: "PARLANTES",
-          label: "Parlantes",
-          prefix: "PAR",
-          folder: "fotos/PARLANTES",
-        },
-        {
-          code: "PROYECTORES",
-          label: "Proyectores",
-          prefix: "PRO",
-          folder: "fotos/PROYECTORES",
-        },
-        {
-          code: "RELOJES",
-          label: "Relojes",
-          prefix: "REL",
-          folder: "fotos/RELOJES",
-        },
-        {
-          code: "VARIOS",
-          label: "Varios",
-          prefix: "VAR",
-          folder: "fotos/VARIOS",
-        },
-      ];
-
-      const STORAGE_KEY = "tp_admin_matias_productos_v1";
-      let catalogo = [];
-      let editandoIndex = null;
-      let fotosLocalesMap = new Map();
-
-      function mostrarToast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.remove("opacity-0", "pointer-events-none");
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => {
-          el.classList.add("opacity-0", "pointer-events-none");
-        }, 2600);
+      "use strict";
+      /* ========== 1. Lector de productos.js (no ejecuta el archivo) ========== */
+      function lineOf(t, i) {
+        return t.slice(0, i).split("\n").length;
+      }
+      function fail(t, i, msg) {
+        throw new Error(msg + " (línea " + lineOf(t, i) + ")");
+      }
+      function skip(t, i) {
+        const re = /(\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/y;
+        re.lastIndex = i;
+        re.exec(t);
+        return re.lastIndex;
+      }
+      function readString(t, i) {
+        const q = t[i];
+        let out = "",
+          j = i + 1;
+        const esc = {
+          n: "\n",
+          r: "\r",
+          t: "\t",
+          b: "\b",
+          f: "\f",
+          v: "\v",
+          0: "\0",
+        };
+        for (; j < t.length; j++) {
+          const c = t[j];
+          if (c === q) return { value: out, start: i, end: j + 1 };
+          if (c === "\\") {
+            const n = t[++j];
+            const m =
+              /^(?:u\{([0-9a-fA-F]+)\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2}))/.exec(
+                t.slice(j, j + 10),
+              );
+            if (m) {
+              out += String.fromCodePoint(parseInt(m[1] || m[2] || m[3], 16));
+              j += m[0].length - 1;
+            } else if (n === "\r") {
+              if (t[j + 1] === "\n") j++;
+            } else if (n !== "\n") out += n in esc ? esc[n] : n;
+          } else if (q === "`" && c === "$" && t[j + 1] === "{")
+            fail(t, j, "Hay un texto con ${...}, que el panel no admite");
+          else if (q !== "`" && (c === "\n" || c === "\r"))
+            fail(t, i, "Texto sin cerrar");
+          else out += c;
+        }
+        fail(t, i, "Texto sin cerrar");
+      }
+      function readValue(t, i) {
+        i = skip(t, i);
+        const c = t[i];
+        if (c === "'" || c === '"' || c === "`") return readString(t, i);
+        if (c === "[" || c === "{") {
+          const isObj = c === "{",
+            close = isObj ? "}" : "]";
+          const node = { start: i, value: isObj ? {} : [], props: [] };
+          let j = skip(t, i + 1);
+          while (t[j] !== close) {
+            if (j >= t.length) fail(t, i, "Falta cerrar " + close);
+            let key,
+              keyStart = j;
+            if (isObj) {
+              if (t[j] === '"' || t[j] === "'") {
+                const s = readString(t, j);
+                key = s.value;
+                j = s.end;
+              } else {
+                const re = /[\p{L}\p{N}_$]+/uy;
+                re.lastIndex = j;
+                const m = re.exec(t);
+                if (!m) fail(t, j, "Propiedad no reconocida");
+                key = m[0];
+                j = re.lastIndex;
+              }
+              j = skip(t, j);
+              if (t[j] !== ":") fail(t, j, "Falta ':' después de " + key);
+              j++;
+            }
+            const v = readValue(t, j);
+            if (isObj) {
+              if (Object.prototype.hasOwnProperty.call(node.value, key))
+                fail(t, keyStart, "Propiedad repetida: " + key);
+              Object.defineProperty(node.value, key, {
+                value: v.value,
+                enumerable: true,
+                writable: true,
+                configurable: true,
+              });
+              node.props.push({ key, keyStart, node: v });
+            } else node.value.push(v.value);
+            j = skip(t, v.end);
+            if (t[j] === ",") j = skip(t, j + 1);
+            else if (t[j] !== close) fail(t, j, "Falta una coma o " + close);
+          }
+          node.end = j + 1;
+          return node;
+        }
+        const re =
+          /(true|false|null|-?(?:0[xX][0-9a-fA-F]+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?))(?![\p{L}\p{N}_$.])/uy;
+        re.lastIndex = i;
+        const m = re.exec(t);
+        if (!m)
+          fail(
+            t,
+            i,
+            "Valor no admitido (el panel lee textos, números, true/false y listas)",
+          );
+        const w = m[1];
+        return {
+          value:
+            w === "true"
+              ? true
+              : w === "false"
+                ? false
+                : w === "null"
+                  ? null
+                  : Number(w),
+          start: i,
+          end: re.lastIndex,
+        };
+      }
+      function findArray(t) {
+        const re = /(?:const|let|var)\s+productos\s*=\s*/y;
+        for (let i = 0; i < t.length; i++) {
+          const c = t[i];
+          if (c === "/" && (t[i + 1] === "/" || t[i + 1] === "*"))
+            i = skip(t, i) - 1;
+          else if (c === "'" || c === '"' || c === "`")
+            i = readString(t, i).end - 1;
+          else {
+            re.lastIndex = i;
+            if (
+              re.exec(t) &&
+              !/[\w$.]/.test(t[i - 1] || "") &&
+              t[re.lastIndex] === "["
+            )
+              return re.lastIndex;
+          }
+        }
+        throw new Error("No se encontró «const productos = [ ... ]»");
+      }
+      /* Divide el archivo: encabezado, productos (con sus comentarios) y cierre */
+      function parseFile(t) {
+        const open = findArray(t);
+        const items = [];
+        let pos = open + 1,
+          trailingComma = false,
+          closing = "";
+        for (;;) {
+          const at = skip(t, pos);
+          if (t[at] === "]") {
+            closing = t.slice(pos, at);
+            pos = at + 1;
+            break;
+          }
+          const node = readValue(t, at);
+          if (t[node.start] !== "{")
+            fail(
+              t,
+              at,
+              "Cada elemento de la lista debe ser un producto { ... }",
+            );
+          let end = node.end,
+            mid = "";
+          const after = skip(t, end);
+          trailingComma = t[after] === ",";
+          if (trailingComma) {
+            mid = t.slice(end, after);
+            end = after + 1;
+          } else if (t[after] !== "]")
+            fail(t, after, "Falta una coma entre productos");
+          const pc = /[ \t]*(?:\/\/[^\r\n]*|\/\*[^\r\n]*?\*\/)/y;
+          pc.lastIndex = end;
+          const m = pc.exec(t),
+            post = m ? m[0] : "";
+          items.push({
+            lead: t.slice(pos, at),
+            raw: t.slice(at, node.end),
+            mid,
+            post,
+            data: node.value,
+            isNew: false,
+          });
+          pos = end + post.length;
+        }
+        return {
+          head: t.slice(0, open + 1),
+          items,
+          closing,
+          tail: t.slice(pos),
+          trailingComma,
+        };
       }
 
-      function poblarSelectsCategorias() {
-        const filtroCat = document.getElementById("filtro-categoria");
-        const prodCat = document.getElementById("prod-cat");
-        filtroCat.innerHTML =
-          '<option value="TODAS">Todas las categorías</option>';
-        prodCat.innerHTML = "";
-        CATEGORIAS.forEach((c) => {
-          filtroCat.innerHTML += `<option value="${c.code}">${c.label}</option>`;
-          prodCat.innerHTML += `<option value="${c.code}">${c.label}</option>`;
+      /* ========== 2. Escritura con el mismo formato ========== */
+      const ORDER = [
+        "id",
+        "nombre",
+        "precio",
+        "precioConsultar",
+        "precioAnterior",
+        "cat",
+        "foto",
+        "oferta",
+        "envioGratis",
+        "stock",
+        "nuevo",
+        "descripcion",
+      ];
+      function same(a, b) {
+        return JSON.stringify(a) === JSON.stringify(b);
+      }
+      function lit(v, q) {
+        if (typeof v === "string") {
+          let s = v
+            .replace(/\\/g, "\\\\")
+            .split(q)
+            .join("\\" + q)
+            .replace(/\r/g, "\\r")
+            .replace(/\n/g, "\\n")
+            .replace(/\u2028/g, "\\u2028")
+            .replace(/\u2029/g, "\\u2029");
+          if (q === "`") s = s.split("${").join("\\${");
+          return q + s + q;
+        }
+        if (
+          typeof v === "number" &&
+          !Number.isInteger(v) &&
+          Number(v.toFixed(2)) === v
+        )
+          return v.toFixed(2);
+        if (v && typeof v === "object") return JSON.stringify(v);
+        return String(v);
+      }
+      function keyLit(k) {
+        return /^[A-Za-z_$][\w$]*$/.test(k) ? k : lit(k, "'");
+      }
+      function serialize(it) {
+        if (it.isNew)
+          return (
+            "{ " +
+            Object.keys(it.data)
+              .map((k) => keyLit(k) + ": " + lit(it.data[k], "'"))
+              .join(", ") +
+            " }"
+          );
+        const node = readValue(it.raw, 0);
+        if (same(node.value, it.data)) return it.raw;
+        const has = (k) => Object.prototype.hasOwnProperty.call(it.data, k);
+        const edits = [];
+        for (const p of node.props) {
+          if (has(p.key) && !same(p.node.value, it.data[p.key])) {
+            const q = it.raw[p.node.start];
+            edits.push({
+              a: p.node.start,
+              b: p.node.end,
+              s: lit(it.data[p.key], "'\"`".includes(q) ? q : "'"),
+            });
+          }
+        }
+        const rank = (k) => {
+          const i = ORDER.indexOf(k);
+          return i < 0 ? ORDER.length : i;
+        };
+        const sep = it.raw.includes("\n")
+          ? "," + (it.raw.match(/\r?\n[ \t]*(?=\S)/) || ["\n    "])[0]
+          : ", ";
+        const added = Object.keys(it.data)
+          .filter((k) => !node.props.some((p) => p.key === k))
+          .sort((a, b) => rank(a) - rank(b));
+        for (const k of added) {
+          const text = keyLit(k) + ": " + lit(it.data[k], "'");
+          const next = node.props.find((p) => rank(p.key) > rank(k));
+          if (next)
+            edits.push({ a: next.keyStart, b: next.keyStart, s: text + sep });
+          else {
+            const last = node.props[node.props.length - 1];
+            const at = last ? last.node.end : 1;
+            edits.push({ a: at, b: at, s: (last ? sep : " ") + text });
+          }
+        }
+        // en orden de posición (a igual posición se respeta el orden de ORDER)
+        let out = "",
+          from = 0;
+        edits.sort((x, y) => x.a - y.a);
+        for (const e of edits) {
+          out += it.raw.slice(from, e.a) + e.s;
+          from = e.b;
+        }
+        return out + it.raw.slice(from);
+      }
+      function build(doc) {
+        const eol =
+          doc.head.includes("\r\n") ||
+          doc.items.some((i) => i.lead.includes("\r\n"))
+            ? "\r\n"
+            : "\n";
+        let out = doc.head;
+        const add = (chunk) => {
+          // evita que un comentario // al final de línea se "coma" lo que sigue
+          const lastLine = out.slice(out.lastIndexOf("\n") + 1);
+          if (doc._open && /^[ \t]*[^\r\n]/.test(chunk) && lastLine) out += eol;
+          out += chunk;
+        };
+        doc._open = false;
+        doc.items.forEach((it, i) => {
+          add(it.lead);
+          doc._open = false;
+          out += serialize(it) + (it.mid || "");
+          if (i < doc.items.length - 1 || doc.trailingComma) out += ",";
+          out += it.post;
+          doc._open = /^[ \t]*\/\//.test(it.post);
+        });
+        add(doc.closing);
+        add("]" + doc.tail);
+        delete doc._open;
+        return out;
+      }
+      /* Relee lo generado y lo compara propiedad por propiedad */
+      function verify(text, doc) {
+        const back = parseFile(text).items;
+        if (back.length !== doc.items.length)
+          throw new Error("La cantidad de productos no coincide");
+        const canon = (o) =>
+          JSON.stringify(
+            Object.keys(o)
+              .sort()
+              .map((k) => [k, o[k]]),
+          );
+        back.forEach((b, i) => {
+          if (canon(b.data) !== canon(doc.items[i].data))
+            throw new Error(
+              "El producto " + doc.items[i].data.id + " no coincide",
+            );
         });
       }
 
-      function actualizarVista() {
-        const vacia = document.getElementById("vista-vacia");
-        const panel = document.getElementById("vista-panel");
-        if (catalogo.length > 0) {
-          vacia.classList.add("hidden");
-          panel.classList.remove("hidden");
-          actualizarStats();
-          renderizarLista();
-        } else {
-          vacia.classList.remove("hidden");
-          panel.classList.add("hidden");
-        }
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogo));
-        } catch (e) {}
-      }
-
-      function actualizarStats() {
-        document.getElementById("stat-total").textContent = catalogo.length;
-        document.getElementById("stat-stock").textContent = catalogo.filter(
-          (p) => p.stock !== false,
-        ).length;
-        document.getElementById("stat-agotados").textContent = catalogo.filter(
-          (p) => p.stock === false,
-        ).length;
-        document.getElementById("stat-ofertas").textContent = catalogo.filter(
-          (p) => Boolean(p.oferta),
-        ).length;
-      }
-
-      function resolverSrcMiniatura(producto) {
-        const ruta = (producto.foto || "").trim();
-        if (!ruta) return "";
-        const normalizada = ruta.replace(/\\/g, "/").replace(/^\.\//, "");
-        if (fotosLocalesMap.has(normalizada)) {
-          return fotosLocalesMap.get(normalizada);
-        }
-        const sinPrefijo = normalizada.replace(/^fotos\//i, "");
-        if (fotosLocalesMap.has(sinPrefijo)) {
-          return fotosLocalesMap.get(sinPrefijo);
-        }
-        return normalizada;
-      }
-
-      function renderizarLista() {
-        const texto = (document.getElementById("filtro-buscar").value || "")
+      /* ========== 3. Precios ========== */
+      function parsePrice(s) {
+        s = String(s)
           .trim()
-          .toLowerCase();
-        const cat = document.getElementById("filtro-categoria").value;
-        const estado = document.getElementById("filtro-estado").value;
+          .replace(/^\$\s*/, "")
+          .replace(/\s/g, "");
+        if (!s) return { empty: true };
+        if (/^\d{1,3}\.\d{3}$/.test(s))
+          return {
+            error:
+              "«" +
+              s +
+              "» es ambiguo. Para miles escribí " +
+              s.replace(".", "") +
+              " (sin punto).",
+          };
+        let n = null;
+        if (/^\d+([.,]\d{1,2})?$/.test(s)) n = s.replace(",", ".");
+        else if (/^\d{1,3}(\.\d{3})+,\d{1,2}$|^\d{1,3}(\.\d{3}){2,}$/.test(s))
+          n = s.replace(/\./g, "").replace(",", ".");
+        else if (/^\d{1,3}(,\d{3})+\.\d{1,2}$/.test(s)) n = s.replace(/,/g, "");
+        if (n === null)
+          return {
+            error:
+              "«" +
+              s +
+              "» no es un precio válido. Ejemplos: 1250, 1250,50 o 1250.50.",
+          };
+        return { value: Number(n) };
+      }
+      const showPrice = (v) =>
+        typeof v === "number"
+          ? Number.isInteger(v)
+            ? String(v)
+            : v.toFixed(2).replace(".", ",")
+          : String(v ?? "");
 
-        const filtrados = catalogo
-          .map((prod, idx) => ({ prod, idx }))
-          .filter(({ prod }) => {
-            if (cat !== "TODAS" && prod.cat !== cat) return false;
-            if (estado === "CON_STOCK" && prod.stock === false) return false;
-            if (estado === "SIN_STOCK" && prod.stock !== false) return false;
-            if (estado === "OFERTA" && !prod.oferta) return false;
-            if (estado === "NUEVO" && !prod.nuevo) return false;
-            if (texto) {
-              const enNombre = (prod.nombre || "")
-                .toLowerCase()
-                .includes(texto);
-              const enId = (prod.id || "").toLowerCase().includes(texto);
-              if (!enNombre && !enId) return false;
-            }
-            return true;
-          });
+      /* ========== 4. Estado y guardado ========== */
+      const KEY = "tp_admin_v2";
+      const CATS = [
+        "AURICULARES",
+        "BELLEZA",
+        "CARGADORES",
+        "ACCESORIOS_CELULARES",
+        "CABLES",
+        "CELULARES",
+        "DECO",
+        "FUNDAS",
+        "DEPORTIVO",
+        "HOGAR",
+        "INFORMÁTICA",
+        "JUGUETES",
+        "LIBRERIA",
+        "MICROFONOS",
+        "PARLANTES",
+        "PROYECTORES",
+        "RELOJES",
+        "VARIOS",
+      ]; // botones de index.html
+      let state = null; // { original, doc, name, at, exported }
+      let photos = new Map(); // ruta "fotos/..." -> { file, url }
+      let pending = null; // foto elegida en el formulario
+      let editing = null; // producto en edición (null = nuevo)
+      let initial = {}; // valores iniciales del formulario
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const norm = (s) =>
+        String(s ?? "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
 
-        document.getElementById("contador-filtrados").textContent =
-          `${filtrados.length} de ${catalogo.length}`;
-        const tbody = document.getElementById("cuerpo-tabla");
-
-        if (filtrados.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-gray-400 text-sm">No se encontraron productos con ese filtro.</td></tr>`;
-          return;
+      let toastTimer;
+      function toast(msg, bad) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.className = bad ? "e" : "";
+        t.hidden = false;
+        // dentro del diálogo abierto para que no quede tapado
+        (document.querySelector("dialog[open]") || document.body).appendChild(
+          t,
+        );
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => (t.hidden = true), bad ? 6000 : 2600);
+      }
+      function ask(title, body, yes, onlyOk) {
+        $("aTitle").textContent = title;
+        $("aBody").textContent = body;
+        $("aYes").textContent = yes || "Aceptar";
+        $("aNo").hidden = !!onlyOk;
+        const d = $("dAsk");
+        return new Promise((res) => {
+          const done = (v) => {
+            d.onclose = null;
+            if (d.open) d.close();
+            res(v);
+          };
+          $("aYes").onclick = () => done(true);
+          $("aNo").onclick = () => done(false);
+          d.onclose = () => done(false);
+          d.showModal();
+        });
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          $("saveErr").hidden = true;
+        } catch (e) {
+          $("saveErr").textContent =
+            "No se pudo guardar el trabajo en este navegador. Exportá productos.js antes de cerrar la página.";
+          $("saveErr").hidden = false;
         }
+      }
+      function commit() {
+        state.at = Date.now();
+        state.exported = false;
+        save();
+        render();
+      }
+      const isChanged = (it) =>
+        it.isNew || !same(readValue(it.raw, 0).value, it.data);
+      function summary() {
+        const items = state.doc.items;
+        const nuevos = items.filter((i) => i.isNew),
+          mod = items.filter((i) => !i.isNew && isChanged(i));
+        const orig = parseFile(state.original).items.map((i) => i.data.id);
+        const kept = new Set(
+          items
+            .filter((i) => !i.isNew)
+            .map((i) => readValue(i.raw, 0).value.id),
+        );
+        return { nuevos, mod, borrados: orig.filter((id) => !kept.has(id)) };
+      }
 
-        tbody.innerHTML = filtrados
-          .map(({ prod, idx }) => {
-            const srcFoto = resolverSrcMiniatura(prod);
-            const idEsc = escaparAtributo(prod.id || "");
-            const nombreEsc = escaparAtributo(prod.nombre || "");
-            const fotoEsc = escaparAtributo(prod.foto || "");
+      /* ========== 5. Listado ========== */
+      function problems(p, dup) {
+        const r = [];
+        if (!p.id || !p.nombre || !p.cat || !p.foto)
+          r.push("datos incompletos");
+        if (dup.has(p.id)) r.push("ID repetido");
+        if (
+          !p.precioConsultar &&
+          !(typeof p.precio === "number" && p.precio > 0)
+        )
+          r.push("precio inválido");
+        if (p.oferta && !p.precioConsultar && !(p.precioAnterior > p.precio))
+          r.push("oferta sin precio anterior mayor");
+        if (p.cat && !CATS.includes(p.cat))
+          r.push("categoría sin botón en la tienda");
+        return r;
+      }
+      function dupIds() {
+        const seen = new Set(),
+          dup = new Set();
+        state.doc.items.forEach((i) => {
+          if (seen.has(i.data.id)) dup.add(i.data.id);
+          seen.add(i.data.id);
+        });
+        return dup;
+      }
+      function thumb(ruta) {
+        if (!ruta) return "Sin foto";
+        const hit = photos.get(ruta);
+        return (
+          '<img loading="lazy" alt="" src="' +
+          esc(hit ? hit.url : encodeURI(ruta).replace(/#/g, "%23")) +
+          '">'
+        );
+      }
+      document.addEventListener(
+        "error",
+        (e) => {
+          const i = e.target;
+          if (i.tagName === "IMG" && i.parentNode.classList.contains("thumb"))
+            i.parentNode.textContent = "Sin vista";
+        },
+        true,
+      );
 
-            return `
-            <tr class="hover:bg-[#f8faf9]/80 transition">
-              <td class="py-2.5 px-4">
-                <div class="flex items-center gap-3 min-w-[220px]">
-                  <div class="w-11 h-11 rounded-lg border border-gray-200 bg-white flex items-center justify-center overflow-hidden shrink-0">
-                    ${
-                      srcFoto
-                        ? `<img src="${escaparAtributo(srcFoto)}" alt="${nombreEsc}" loading="lazy" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                           <span class="hidden w-full h-full items-center justify-center text-[10px] text-gray-400">Sin foto</span>`
-                        : `<span class="text-[10px] text-gray-400">Sin foto</span>`
-                    }
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-[11px] font-mono text-gray-400 leading-none mb-1">${idEsc}</div>
-                    <div class="font-medium text-gray-900 text-xs sm:text-sm truncate max-w-[260px]" title="${nombreEsc}">${nombreEsc}</div>
-                    <div class="text-[10px] text-gray-400 truncate max-w-[260px]" title="${fotoEsc}">${fotoEsc || "—"}</div>
-                  </div>
-                </div>
-              </td>
-              <td class="py-2.5 px-3">
-                <input
-                  type="number"
-                  min="0"
-                  step="1"
-                  value="${Number(prod.precio) || 0}"
-                  onchange="actualizarCampoNumerico(${idx}, 'precio', this.value)"
-                  class="w-24 px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-gray-900 bg-white border border-gray-200 rounded-lg ring-pueblo"
-                />
-              </td>
-              <td class="py-2.5 px-3">
-                <input
-                  type="number"
-                  min="0"
-                  step="1"
-                  value="${Number(prod.precioAnterior) || 0}"
-                  onchange="actualizarCampoNumerico(${idx}, 'precioAnterior', this.value)"
-                  class="w-24 px-2.5 py-1.5 text-xs sm:text-sm text-gray-500 bg-white border border-gray-200 rounded-lg ring-pueblo"
-                />
-              </td>
-              <td class="py-2.5 px-2 text-center">
-                <label class="switch-tp">
-                  <input type="checkbox" ${prod.stock !== false ? "checked" : ""} onchange="actualizarBooleano(${idx}, 'stock', this.checked)" />
-                  <span class="slider-tp"></span>
-                </label>
-              </td>
-              <td class="py-2.5 px-2 text-center">
-                <label class="switch-tp">
-                  <input type="checkbox" ${prod.oferta ? "checked" : ""} onchange="actualizarBooleano(${idx}, 'oferta', this.checked)" />
-                  <span class="slider-tp"></span>
-                </label>
-              </td>
-              <td class="py-2.5 px-2 text-center">
-                <label class="switch-tp">
-                  <input type="checkbox" ${prod.nuevo ? "checked" : ""} onchange="actualizarBooleano(${idx}, 'nuevo', this.checked)" />
-                  <span class="slider-tp"></span>
-                </label>
-              </td>
-              <td class="py-2.5 px-2 text-center">
-                <label class="switch-tp">
-                  <input type="checkbox" ${prod.envioGratis ? "checked" : ""} onchange="actualizarBooleano(${idx}, 'envioGratis', this.checked)" />
-                  <span class="slider-tp"></span>
-                </label>
-              </td>
-              <td class="py-2.5 px-4 text-right whitespace-nowrap">
-                <button
-                  type="button"
-                  onclick="abrirModalProducto(${idx})"
-                  title="Editar"
-                  class="p-1.5 text-gray-500 hover:text-[#1a5d37] rounded-lg hover:bg-gray-100 transition"
-                >
-                  ✎
-                </button>
-                <button
-                  type="button"
-                  onclick="eliminarProducto(${idx})"
-                  title="Eliminar"
-                  class="p-1.5 text-gray-400 hover:text-red-600 rounded-lg hover:bg-gray-100 transition ml-1"
-                >
-                  🗑
-                </button>
-              </td>
-            </tr>
-          `;
+      function fillCats() {
+        const used = state
+          ? state.doc.items.map((i) => i.data.cat).filter(Boolean)
+          : [];
+        const all = [...new Set([...CATS, ...used])];
+        const cur = $("fCat").value;
+        const opts = all
+          .map(
+            (c) =>
+              '<option value="' +
+              esc(c) +
+              '">' +
+              esc(c.replace(/_/g, " ")) +
+              "</option>",
+          )
+          .join("");
+        $("fCat").innerHTML =
+          '<option value="">Todas las categorías</option>' + opts;
+        $("fCat").value = cur;
+        $("eCat").innerHTML = opts;
+      }
+      function render() {
+        const has = !!state;
+        $("empty").hidden = has;
+        $("panel").hidden = !has;
+        $("bNew").disabled = $("bExp").disabled = !has;
+        if (!has) return;
+        const items = state.doc.items,
+          dup = dupIds();
+        const q = norm($("q").value).trim(),
+          cat = $("fCat").value,
+          est = $("fEst").value;
+        const tests = {
+          sin: (p) => p.stock === false,
+          con: (p) => p.stock !== false,
+          of: (p) => !!p.oferta,
+          nu: (p) => !!p.nuevo,
+          pc: (p) => !!p.precioConsultar,
+        };
+        const list = items
+          .map((it, i) => ({ it, i, p: it.data }))
+          .filter(
+            ({ it, p }) =>
+              (!q || norm(p.nombre).includes(q) || norm(p.id).includes(q)) &&
+              (!cat || p.cat === cat) &&
+              (!est ||
+                (est === "rev"
+                  ? problems(p, dup).length
+                  : est === "ch"
+                    ? isChanged(it)
+                    : tests[est](p))),
+          );
+        $("stats").textContent =
+          list.length +
+          " de " +
+          items.length +
+          " productos · " +
+          items.filter((i) => i.data.stock === false).length +
+          " sin stock · " +
+          items.filter((i) => i.data.oferta).length +
+          " en oferta · " +
+          items.filter((i) => problems(i.data, dup).length).length +
+          " para revisar";
+        $("rows").innerHTML =
+          list
+            .map(({ it, i, p }) => {
+              const tags =
+                (p.stock === false
+                  ? '<span class="tag r">Sin stock</span>'
+                  : "") +
+                (p.oferta ? '<span class="tag a">Oferta</span>' : "") +
+                (p.nuevo ? '<span class="tag g">Nuevo</span>' : "") +
+                (p.precioConsultar
+                  ? '<span class="tag">A consultar</span>'
+                  : "") +
+                (isChanged(it)
+                  ? '<span class="tag g">' +
+                    (it.isNew ? "Agregado" : "Modificado") +
+                    "</span>"
+                  : "") +
+                problems(p, dup)
+                  .map((x) => '<span class="tag r">Revisar: ' + x + "</span>")
+                  .join("");
+              const price = (k, label) =>
+                '<input type="text" inputmode="decimal" class="price" data-k="' +
+                k +
+                '" aria-label="' +
+                label +
+                " de " +
+                esc(p.id) +
+                '" value="' +
+                esc(showPrice(p[k])) +
+                '">';
+              return (
+                '<tr data-i="' +
+                i +
+                '"><td><div class="prod"><div class="thumb">' +
+                thumb(p.foto) +
+                '</div><div><div class="mu">' +
+                esc(p.id) +
+                " · " +
+                esc(p.cat) +
+                "</div><b>" +
+                esc(p.nombre) +
+                "</b><div>" +
+                tags +
+                "</div></div></div></td>" +
+                '<td data-l="Precio">' +
+                price("precio", "Precio") +
+                "</td>" +
+                '<td data-l="Anterior">' +
+                price("precioAnterior", "Precio anterior") +
+                "</td>" +
+                '<td data-l="Stock"><input type="checkbox" data-k="stock" aria-label="Stock de ' +
+                esc(p.id) +
+                '"' +
+                (p.stock !== false ? " checked" : "") +
+                "></td>" +
+                '<td data-l="Oferta"><input type="checkbox" data-k="oferta" aria-label="Oferta de ' +
+                esc(p.id) +
+                '"' +
+                (p.oferta ? " checked" : "") +
+                "></td>" +
+                '<td class="acc"><button data-a="edit">Editar</button> <button class="del" data-a="del">Eliminar</button></td></tr>'
+              );
+            })
+            .join("") ||
+          '<tr><td colspan="6">No hay productos con ese filtro.</td></tr>';
+      }
+
+      /* Cambios rápidos desde la tabla */
+      $("rows").addEventListener("change", (e) => {
+        const el = e.target,
+          k = el.dataset.k;
+        if (!k) return;
+        const it = state.doc.items[el.closest("tr").dataset.i],
+          p = it.data;
+        if (el.type === "checkbox") p[k] = el.checked;
+        else {
+          const r = parsePrice(el.value);
+          let v = r.empty && k === "precioAnterior" ? 0 : r.value;
+          let msg =
+            r.error ||
+            (v === undefined ? "El precio no puede quedar vacío." : "");
+          if (!msg && k === "precio" && v <= 0 && !p.precioConsultar)
+            msg = "El precio tiene que ser mayor que 0.";
+          if (msg) {
+            toast(msg, true);
+            el.value = showPrice(p[k]);
+            return;
+          }
+          if (!(k in p) && v === 0) return;
+          p[k] = typeof p[k] === "string" ? String(v) : v;
+        }
+        commit();
+        if (p.oferta && !p.precioConsultar && !(p.precioAnterior > p.precio))
+          toast(
+            "Guardado. Falta un precio anterior mayor para que la tienda muestre la oferta.",
+            true,
+          );
+        else toast("Guardado");
+      });
+      $("rows").addEventListener("click", async (e) => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        const i = Number(e.target.closest("tr").dataset.i),
+          it = state.doc.items[i];
+        if (a === "edit") return openForm(it);
+        if (
+          !(await ask(
+            "Eliminar producto",
+            "¿Eliminar «" +
+              it.data.nombre +
+              "» (" +
+              it.data.id +
+              ")?\nSi solo se agotó, conviene desmarcar Stock.",
+            "Eliminar",
+          ))
+        )
+          return;
+        // los comentarios que estaban encima del producto se conservan
+        if (/\/\/|\/\*/.test(it.lead)) {
+          const next = state.doc.items[i + 1];
+          const keep = it.lead.replace(/[ \t]+$/, "").replace(/\r?\n$/, "");
+          if (next) next.lead = keep + next.lead;
+          else state.doc.closing = keep + state.doc.closing;
+        }
+        state.doc.items.splice(i, 1);
+        commit();
+        toast("Producto eliminado");
+      });
+
+      /* ========== 6. Formulario ========== */
+      /* IDs y números de foto ya usados, incluidos productos comentados y eliminados */
+      function suggest(cat) {
+        const same_ = state.doc.items
+          .filter((i) => i.data.cat === cat && !(editing === i))
+          .map((i) => i.data);
+        const top = (arr) => {
+          const m = {};
+          arr.forEach((x) => (m[x] = (m[x] || 0) + 1));
+          return Object.keys(m).sort((a, b) => m[b] - m[a])[0];
+        };
+        const prefix = top(
+          same_
+            .map((p) => (String(p.id).match(/^(\D+)\d+$/) || [])[1])
+            .filter(Boolean),
+        );
+        const folder = top(
+          same_
+            .map((p) => String(p.foto || "").replace(/\/[^/]*$/, ""))
+            .filter((f) => f.includes("/")),
+        );
+        if (!prefix) return { id: "", foto: "" };
+        const all =
+          state.original + build(state.doc) + [...photos.keys()].join("'\n'");
+        let max = 0;
+        for (const m of all.matchAll(/id:\s*['"](\D+?)(\d+)['"]/g))
+          if (m[1] === prefix) max = Math.max(max, Number(m[2]));
+        if (folder)
+          for (const m of all.matchAll(
+            /([^'"\n]+)\/(\d+)\.(?:webp|jpe?g|png)/gi,
+          ))
+            if (m[1].endsWith(folder)) max = Math.max(max, Number(m[2]));
+        const n = max + 1;
+        return {
+          id: prefix + String(n).padStart(2, "0"),
+          foto: folder ? folder + "/" + n + ".webp" : "",
+        };
+      }
+      const BOOLS = {
+        eOf: "oferta",
+        eNu: "nuevo",
+        eEnv: "envioGratis",
+        ePc: "precioConsultar",
+        eStock: "stock",
+      };
+      const TEXTS = {
+        eId: "id",
+        eNom: "nombre",
+        eCat: "cat",
+        eFoto: "foto",
+        eDesc: "descripcion",
+      };
+      function openForm(it) {
+        editing = it;
+        pending = null;
+        fillCats();
+        const p = it
+          ? it.data
+          : {
+              cat: $("fCat").value || "HOGAR",
+              stock: true,
+              nuevo: true,
+              precioAnterior: 0,
+            };
+        $("eTitle").textContent = it ? "Editar " + p.id : "Nuevo producto";
+        $("eErr").hidden = true;
+        $("fImg").value = "";
+        $("fotoMsg").textContent = "";
+        $("bWebp").hidden = true;
+        for (const [el, k] of Object.entries(TEXTS)) $(el).value = p[k] ?? "";
+        for (const [el, k] of Object.entries(BOOLS))
+          $(el).checked = k === "stock" ? p.stock !== false : !!p[k];
+        $("ePre").value = it ? showPrice(p.precio) : "";
+        $("eAnt").value = showPrice(p.precioAnterior ?? 0);
+        if (!it) {
+          const s = suggest(p.cat);
+          $("eId").value = s.id;
+          $("eFoto").value = s.foto;
+        }
+        // otros campos que pueda tener el archivo
+        $("extra").innerHTML = Object.keys(p)
+          .filter((k) => !ORDER.includes(k))
+          .map((k) => {
+            const v = p[k],
+              t = typeof v;
+            return t === "boolean"
+              ? '<label class="chk"><input type="checkbox" data-x="' +
+                  esc(k) +
+                  '"' +
+                  (v ? " checked" : "") +
+                  "> " +
+                  esc(k) +
+                  "</label>"
+              : '<label class="f">' +
+                  esc(k) +
+                  '<input type="text" data-x="' +
+                  esc(k) +
+                  '" data-t="' +
+                  t +
+                  '" value="' +
+                  esc(t === "object" ? JSON.stringify(v) : v) +
+                  '"' +
+                  (t === "object" ? " disabled" : "") +
+                  "></label>";
           })
           .join("");
-      }
-
-      function escaparAtributo(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/"/g, "&quot;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
-      }
-
-      function actualizarCampoNumerico(idx, campo, valor) {
-        const num = Math.max(0, parseInt(valor, 10) || 0);
-        catalogo[idx][campo] = num;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogo));
-        } catch (e) {}
-        mostrarToast("Precio actualizado");
-      }
-
-      function actualizarBooleano(idx, campo, checked) {
-        catalogo[idx][campo] = Boolean(checked);
-        actualizarStats();
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogo));
-        } catch (e) {}
-        mostrarToast("Estado actualizado");
-      }
-
-      function eliminarProducto(idx) {
-        const prod = catalogo[idx];
-        if (!prod) return;
-        if (confirm(`¿Eliminar "${prod.nombre}" (${prod.id})?`)) {
-          catalogo.splice(idx, 1);
-          actualizarVista();
-          mostrarToast("Producto eliminado");
-        }
-      }
-
-      function cargarCarpetaFotosLocal(event) {
-        const files = Array.from(event.target.files || []);
-        fotosLocalesMap.clear();
-        files.forEach((file) => {
-          const rel = (file.webkitRelativePath || file.name).replace(
-            /\\/g,
-            "/",
-          );
-          const url = URL.createObjectURL(file);
-          fotosLocalesMap.set(rel, url);
-          const idxFotos = rel.toLowerCase().indexOf("fotos/");
-          if (idxFotos !== -1) {
-            fotosLocalesMap.set(rel.slice(idxFotos), url);
-            fotosLocalesMap.set(rel.slice(idxFotos + 6), url);
-          }
-        });
-        renderizarLista();
-        actualizarPreviewModal();
-        mostrarToast(`Carpeta vinculada (${files.length} archivos)`);
-      }
-
-      function importarProductosJS(event) {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          try {
-            const texto = e.target.result || "";
-            const parsed = parsearProductosJS(texto);
-            if (!Array.isArray(parsed) || parsed.length === 0) {
-              alert("No se encontraron productos válidos dentro del archivo.");
-              return;
-            }
-            catalogo = parsed;
-            actualizarVista();
-            mostrarToast(`Cargados ${catalogo.length} productos`);
-          } catch (err) {
-            alert("No se pudo leer el archivo productos.js.");
-          }
-        };
-        reader.readAsText(file, "utf-8");
-        event.target.value = "";
-      }
-
-      function parsearProductosJS(texto) {
-        const match = texto.match(/\[[\s\S]*\]/);
-        if (!match) throw new Error("Array no encontrado");
-        const fn = new Function(`return (${match[0]});`);
-        return fn();
-      }
-
-      function sugerirIDYFoto() {
-        if (editandoIndex !== null) return;
-        const catCode = document.getElementById("prod-cat").value;
-        const info =
-          CATEGORIAS.find((c) => c.code === catCode) || CATEGORIAS[0];
-        let maxNum = 0;
-        catalogo.forEach((p) => {
-          if (p.cat === catCode && typeof p.id === "string") {
-            const m = p.id.match(/(\d+)$/);
-            if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
-          }
-        });
-        const siguiente = maxNum + 1;
-        const idSugerido = `${info.prefix}${siguiente}`;
-        const rutaSugerida = `${info.folder}/${siguiente}.webp`;
-
-        document.getElementById("prod-id").value = idSugerido;
-        document.getElementById("prod-foto").value = rutaSugerida;
-        document.getElementById("texto-archivo-webp").textContent =
-          `${siguiente}.webp (${info.folder})`;
-        actualizarPreviewModal();
-      }
-
-      function actualizarPreviewModal() {
-        const ruta = (document.getElementById("prod-foto").value || "").trim();
-        const img = document.getElementById("modal-foto-preview");
-        const ph = document.getElementById("modal-foto-placeholder");
-        const src = resolverSrcMiniatura({ foto: ruta });
-
-        if (src) {
-          img.src = src;
-          img.classList.remove("hidden");
-          ph.classList.add("hidden");
-          img.onerror = function () {
-            img.classList.add("hidden");
-            ph.classList.remove("hidden");
-          };
-        } else {
-          img.classList.add("hidden");
-          ph.classList.remove("hidden");
-        }
-      }
-
-      function abrirModalProducto(idx) {
-        editandoIndex = idx;
-        const modal = document.getElementById("modal-producto");
-        const titulo = document.getElementById("modal-titulo");
-
-        if (idx === null) {
-          titulo.textContent = "Nuevo producto";
-          document.getElementById("form-producto").reset();
-          document.getElementById("prod-cat").value = "HOGAR";
-          document.getElementById("prod-precio-ant").value = "0";
-          document.getElementById("prod-stock").checked = true;
-          document.getElementById("prod-oferta").checked = false;
-          document.getElementById("prod-nuevo").checked = true;
-          document.getElementById("prod-envio").checked = false;
-          sugerirIDYFoto();
-        } else {
-          const p = catalogo[idx];
-          titulo.textContent = `Editar · ${p.id}`;
-          document.getElementById("prod-cat").value = p.cat || "VARIOS";
-          document.getElementById("prod-id").value = p.id || "";
-          document.getElementById("prod-foto").value = p.foto || "";
-          document.getElementById("prod-nombre").value = p.nombre || "";
-          document.getElementById("prod-precio").value = Number(p.precio) || 0;
-          document.getElementById("prod-precio-ant").value =
-            Number(p.precioAnterior) || 0;
-          document.getElementById("prod-desc").value = p.descripcion || "";
-          document.getElementById("prod-stock").checked = p.stock !== false;
-          document.getElementById("prod-oferta").checked = Boolean(p.oferta);
-          document.getElementById("prod-nuevo").checked = Boolean(p.nuevo);
-          document.getElementById("prod-envio").checked = Boolean(
-            p.envioGratis,
-          );
-          const partes = (p.foto || "").split("/");
-          const nomArchivo = partes[partes.length - 1] || "foto.webp";
-          document.getElementById("texto-archivo-webp").textContent =
-            nomArchivo;
-          actualizarPreviewModal();
-        }
-
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      }
-
-      function cerrarModalProducto() {
-        const modal = document.getElementById("modal-producto");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-        editandoIndex = null;
-      }
-
-      function guardarProducto(e) {
-        e.preventDefault();
-        const nuevoProd = {
-          id: document.getElementById("prod-id").value.trim().toUpperCase(),
-          nombre: document.getElementById("prod-nombre").value.trim(),
-          precio: Math.max(
-            0,
-            parseInt(document.getElementById("prod-precio").value, 10) || 0,
-          ),
-          precioAnterior: Math.max(
-            0,
-            parseInt(document.getElementById("prod-precio-ant").value, 10) || 0,
-          ),
-          cat: document.getElementById("prod-cat").value,
-          foto: document.getElementById("prod-foto").value.trim(),
-          oferta: document.getElementById("prod-oferta").checked,
-          stock: document.getElementById("prod-stock").checked,
-          nuevo: document.getElementById("prod-nuevo").checked,
-          envioGratis: document.getElementById("prod-envio").checked,
-          descripcion: document.getElementById("prod-desc").value,
-        };
-
-        if (editandoIndex === null) {
-          catalogo.unshift(nuevoProd);
-          mostrarToast("Producto agregado");
-        } else {
-          catalogo[editandoIndex] = {
-            ...catalogo[editandoIndex],
-            ...nuevoProd,
-          };
-          mostrarToast("Cambios guardados");
-        }
-
-        cerrarModalProducto();
-        actualizarVista();
-      }
-
-      function insertarVineta() {
-        const ta = document.getElementById("prod-desc");
-        const inicio = ta.selectionStart || 0;
-        const fin = ta.selectionEnd || 0;
-        const actual = ta.value;
-        const salto =
-          actual.length > 0 && !actual.slice(0, inicio).endsWith("\n")
-            ? "\n• "
-            : "• ";
-        ta.value = actual.slice(0, inicio) + salto + actual.slice(fin);
-        ta.focus();
-        const pos = inicio + salto.length;
-        ta.setSelectionRange(pos, pos);
-      }
-
-      function convertirImagenAWebp(event) {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        const rutaActual = (
-          document.getElementById("prod-foto").value || "foto.webp"
-        ).trim();
-        const partes = rutaActual.split("/");
-        let nombreBase = (partes[partes.length - 1] || "producto").replace(
-          /\.[^.]+$/,
-          "",
+        initial = {};
+        [...Object.keys(TEXTS), "ePre", "eAnt"].forEach(
+          (el) => (initial[el] = $(el).value),
         );
-        nombreBase = nombreBase.toLowerCase().replace(/[^a-z0-9_-]/g, "");
-        if (!nombreBase) nombreBase = "producto";
-        const nombreWebp = `${nombreBase}.webp`;
-
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const img = new Image();
-          img.onload = function () {
-            const maxDim = 1000;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              } else {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-
-            canvas.toBlob(
-              function (blob) {
-                if (!blob) return;
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = nombreWebp;
-                a.click();
-
-                fotosLocalesMap.set(rutaActual.replace(/^\.\//, ""), url);
-                fotosLocalesMap.set(nombreWebp, url);
-                actualizarPreviewModal();
-                mostrarToast(`Descargada ${nombreWebp}`);
-              },
-              "image/webp",
-              0.85,
+        preview();
+        $("dEdit").showModal();
+        $("form").scrollTop = 0;
+      }
+      $("eCat").onchange = () => {
+        if (editing) return;
+        const s = suggest($("eCat").value);
+        $("eId").value = s.id;
+        if (!pending) $("eFoto").value = s.foto;
+        preview();
+      };
+      function preview() {
+        const ruta = $("eFoto").value.trim();
+        $("prev").innerHTML =
+          pending && pending.ruta === ruta
+            ? '<img alt="Vista previa" src="' + esc(pending.url) + '">'
+            : thumb(ruta);
+      }
+      $("eFoto").oninput = preview;
+      $("fImg").onchange = async () => {
+        const file = $("fImg").files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        // ¿la foto ya está en la carpeta de la tienda?
+        let found = null;
+        for (const [ruta, f] of photos) {
+          if (f.file.name !== file.name || f.file.size !== file.size) continue;
+          const [a, b] = await Promise.all([
+            file.arrayBuffer(),
+            f.file.arrayBuffer(),
+          ]);
+          const x = new Uint8Array(a),
+            y = new Uint8Array(b);
+          if (x.every((v, n) => v === y[n])) {
+            found = ruta;
+            break;
+          }
+        }
+        if (found) {
+          $("eFoto").value = found;
+          $("fotoMsg").textContent =
+            "Esta foto ya está en la tienda: se usa " + found;
+        } else {
+          let ruta = $("eFoto").value.trim();
+          if (!ruta)
+            return toast(
+              "Primero completá la ruta de la foto, por ejemplo fotos/CARPETA/nombre.webp",
+              true,
             );
-          };
-          img.src = e.target.result;
+          ruta = ruta.replace(/\.[^./]+$/, "") + ".webp";
+          if (photos.has(ruta)) {
+            const dir = ruta.replace(/[^/]*$/, "");
+            let n = 1;
+            while (photos.has(dir + n + ".webp")) n++;
+            ruta = dir + n + ".webp";
+          }
+          $("eFoto").value = ruta;
+          $("fotoMsg").textContent =
+            "Foto nueva: descargá la copia .webp y guardala como " +
+            ruta +
+            " dentro de la carpeta de la tienda.";
+          $("bWebp").hidden = false;
+        }
+        pending = { file, url, ruta: $("eFoto").value };
+        preview();
+      };
+      $("bWebp").onclick = () => {
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          c.toBlob(
+            (b) => {
+              if (!b || b.type !== "image/webp")
+                return toast(
+                  "Este navegador no puede crear .webp. Usá Chrome o Edge.",
+                  true,
+                );
+              download(b, $("eFoto").value.trim().split("/").pop());
+            },
+            "image/webp",
+            0.85,
+          );
         };
-        reader.readAsDataURL(file);
-        event.target.value = "";
+        img.onerror = () => toast("No se pudo abrir esa imagen.", true);
+        img.src = pending.url;
+      };
+      $("bPick").onclick = () => {
+        if (!photos.size)
+          return toast("Primero usá «Vincular carpeta fotos».", true);
+        $("pq").value = $("eFoto").value.replace(/[^/]*$/, "");
+        showPicker();
+        $("dPick").showModal();
+      };
+      function showPicker() {
+        const q = norm($("pq").value);
+        $("picker").innerHTML =
+          [...photos]
+            .filter(([r]) => norm(r).includes(q))
+            .slice(0, 200)
+            .map(
+              ([r, f]) =>
+                '<button type="button" data-r="' +
+                esc(r) +
+                '"><img loading="lazy" alt="" src="' +
+                f.url +
+                '">' +
+                esc(r.replace(/^fotos\//, "")) +
+                "</button>",
+            )
+            .join("") || "No hay fotos con ese nombre.";
       }
+      $("pq").oninput = showPicker;
+      $("pClose").onclick = () => $("dPick").close();
+      $("picker").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        $("eFoto").value = b.dataset.r;
+        pending = null;
+        $("bWebp").hidden = true;
+        $("fotoMsg").textContent = "";
+        preview();
+        $("dPick").close();
+      };
+      $("bVin").onclick = () => {
+        const t = $("eDesc"),
+          a = t.selectionStart;
+        t.setRangeText(
+          a && t.value[a - 1] !== "\n" ? "\n• " : "• ",
+          a,
+          t.selectionEnd,
+          "end",
+        );
+        t.focus();
+      };
+      $("bCancel").onclick = () => $("dEdit").close();
+      $("dEdit").addEventListener("cancel", (e) => e.preventDefault()); // Esc no borra lo escrito
 
-      function escaparStringJS(str) {
-        return String(str || "")
-          .replace(/\\/g, "\\\\")
-          .replace(/'/g, "\\'")
-          .replace(/\r\n/g, "\\n")
-          .replace(/\n/g, "\\n")
-          .replace(/\r/g, "\\n");
-      }
-
-      function exportarProductosJS() {
-        if (catalogo.length === 0) {
-          alert("No hay productos para exportar.");
+      $("form").onsubmit = async (e) => {
+        e.preventDefault();
+        const old = editing ? editing.data : {};
+        const data = { ...old },
+          errors = [];
+        const touched = (el) => !editing || $(el).value !== initial[el];
+        for (const [el, k] of Object.entries(TEXTS)) {
+          if (!touched(el)) continue;
+          let v = $(el).value;
+          if (k !== "descripcion") v = v.trim();
+          if (k === "descripcion" && !v.trim()) {
+            if (k in old) data[k] = "";
+            continue;
+          }
+          data[k] = v;
+        }
+        for (const [el, k] of Object.entries(BOOLS)) {
+          const v = $(el).checked;
+          if (k in old) {
+            if (!!old[k] !== v) data[k] = v;
+          } else if (k === "stock") {
+            if (!v || !editing) data[k] = v;
+          } else if (v || (!editing && k === "oferta")) data[k] = v;
+        }
+        for (const [el, k] of [
+          ["ePre", "precio"],
+          ["eAnt", "precioAnterior"],
+        ]) {
+          if (!touched(el) && editing) continue;
+          const r = parsePrice($(el).value);
+          if (r.error) {
+            errors.push(r.error);
+            continue;
+          }
+          if (r.empty && k === "precio" && !$("ePc").checked) {
+            errors.push("Falta el precio.");
+            continue;
+          }
+          const v = r.empty ? 0 : r.value;
+          data[k] = typeof old[k] === "string" ? String(v) : v;
+        }
+        document
+          .querySelectorAll("#extra [data-x]:not(:disabled)")
+          .forEach((x) => {
+            const k = x.dataset.x;
+            if (x.type === "checkbox") data[k] = x.checked;
+            else if (x.value === String(old[k])) return;
+            else if (x.dataset.t === "number") {
+              const n = Number(x.value.replace(",", "."));
+              if (x.value.trim() === "" || !isFinite(n))
+                errors.push("«" + k + "» tiene que ser un número.");
+              else data[k] = n;
+            } else data[k] = x.value;
+          });
+        if (!data.id) errors.push("Falta el ID.");
+        else if (touched("eId")) {
+          if (!/^[\p{L}\p{N}_-]+$/u.test(data.id))
+            errors.push(
+              "El ID solo puede tener letras, números, guion y guion bajo.",
+            );
+          if (
+            state.doc.items.some(
+              (i) =>
+                i !== editing &&
+                String(i.data.id).toUpperCase() ===
+                  String(data.id).toUpperCase(),
+            )
+          )
+            errors.push("Ya existe un producto con el ID " + data.id + ".");
+        }
+        if (!data.nombre) errors.push("Falta el nombre.");
+        if (!data.cat) errors.push("Falta la categoría.");
+        if (!data.foto) errors.push("Falta la foto.");
+        if (
+          !errors.some((x) => /precio/i.test(x)) &&
+          !data.precioConsultar &&
+          !(Number(data.precio) > 0)
+        )
+          errors.push("El precio tiene que ser mayor que 0.");
+        $("eErr").textContent = errors.join("\n");
+        $("eErr").hidden = !errors.length;
+        if (errors.length) {
+          $("form").scrollTop = 0;
+          $("eErr").scrollIntoView({ block: "nearest" });
           return;
         }
-        const lineas = catalogo.map((p) => {
-          const campos = [
-            `id: '${escaparStringJS(p.id)}'`,
-            `nombre: '${escaparStringJS(p.nombre)}'`,
-            `precio: ${Number(p.precio) || 0}`,
-            `precioAnterior: ${Number(p.precioAnterior) || 0}`,
-            `cat: '${escaparStringJS(p.cat)}'`,
-            `foto: '${escaparStringJS(p.foto)}'`,
-          ];
-          if (p.oferta) campos.push("oferta: true");
-          campos.push(`stock: ${p.stock !== false}`);
-          if (p.nuevo) campos.push("nuevo: true");
-          if (p.envioGratis) campos.push("envioGratis: true");
-          if (p.descripcion && String(p.descripcion).trim() !== "") {
-            campos.push(`descripcion: '${escaparStringJS(p.descripcion)}'`);
-          }
-          return `  { ${campos.join(", ")} },`;
-        });
 
-        const contenido =
-          "const productos = [\n" + lineas.join("\n") + "\n];\n";
-        const blob = new Blob([contenido], {
-          type: "application/javascript;charset=utf-8",
+        const warn = [];
+        if (
+          data.oferta &&
+          !data.precioConsultar &&
+          !(Number(data.precioAnterior) > Number(data.precio))
+        )
+          warn.push(
+            "Está en oferta, pero el precio anterior no es mayor: la tienda no va a mostrar el precio tachado.",
+          );
+        if (
+          touched("eFoto") &&
+          photos.size &&
+          !photos.has(data.foto) &&
+          !pending
+        )
+          warn.push(
+            "La foto " +
+              data.foto +
+              " no está en la carpeta vinculada. Revisá mayúsculas y extensión.",
+          );
+        if (
+          warn.length &&
+          !(await ask(
+            "Revisá antes de guardar",
+            warn.join("\n\n"),
+            "Guardar igual",
+          ))
+        )
+          return;
+
+        if (editing) editing.data = data;
+        else
+          insert({
+            lead: "",
+            raw: "",
+            mid: "",
+            post: "",
+            isNew: true,
+            data: order(data),
+          });
+        $("dEdit").close();
+        commit();
+        toast(editing ? "Cambios guardados" : "Producto agregado: " + data.id);
+      };
+      function order(d) {
+        const o = {};
+        [...ORDER, ...Object.keys(d)].forEach((k) => {
+          if (!(k in d) || k in o) return;
+          if (k === "descripcion" && !d[k]) return;
+          o[k] = d[k];
         });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "productos.js";
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        mostrarToast("productos.js descargado");
+        return o;
+      }
+      /* El producto nuevo va al final de su categoría */
+      function insert(item) {
+        const items = state.doc.items;
+        let at = -1;
+        items.forEach((x, i) => {
+          if (x.data.cat === item.data.cat) at = i;
+        });
+        if (at < 0) at = items.length - 1;
+        const ref = items[at] || items[0];
+        const eol = state.original.includes("\r\n") ? "\r\n" : "\n";
+        item.lead = eol + ((ref && ref.lead.match(/[ \t]*$/)[0]) || "  ");
+        items.splice(at + 1, 0, item);
       }
 
-      function limpiarCatalogoLocal() {
-        if (confirm("¿Limpiar los datos cargados en esta pantalla?")) {
-          catalogo = [];
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (e) {}
-          actualizarVista();
+      /* ========== 7. Importar, exportar, recuperar ========== */
+      function download(blob, name) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+      function stored() {
+        try {
+          const s = JSON.parse(localStorage.getItem(KEY));
+          return s && s.doc && s.original ? s : null;
+        } catch (e) {
+          return null;
         }
       }
-
-      function abrirAyuda() {
-        const m = document.getElementById("modal-ayuda");
-        m.classList.remove("hidden");
-        m.classList.add("flex");
+      function load(s) {
+        state = s;
+        $("recover").hidden = true;
+        $("q").value = $("fEst").value = "";
+        $("fCat").value = "";
+        fillCats();
+        render();
       }
-
-      function cerrarAyuda() {
-        const m = document.getElementById("modal-ayuda");
-        m.classList.add("hidden");
-        m.classList.remove("flex");
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        poblarSelectsCategorias();
+      $("fJs").onchange = async () => {
+        const file = $("fJs").files[0];
+        if (!file) return;
+        $("fJs").value = "";
         try {
-          const guardado = localStorage.getItem(STORAGE_KEY);
-          if (guardado) {
-            const parsed = JSON.parse(guardado);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              catalogo = parsed;
-            }
-          }
-        } catch (e) {}
-        actualizarVista();
-      });
+          const text = new TextDecoder("utf-8", {
+            fatal: true,
+            ignoreBOM: true,
+          }).decode(await file.arrayBuffer());
+          const doc = parseFile(text);
+          if (!doc.items.length)
+            throw new Error("La lista de productos está vacía");
+          if (build(doc) !== text)
+            throw new Error("No se pudo reproducir el archivo sin cambios");
+          const prev = state || stored();
+          if (
+            prev &&
+            !prev.exported &&
+            build(prev.doc) !== prev.original &&
+            !(await ask(
+              "Hay cambios sin exportar",
+              "Si importás este archivo, se pierden los cambios guardados de «" +
+                prev.name +
+                "».",
+              "Importar y descartarlos",
+            ))
+          )
+            return;
+          load({
+            original: text,
+            doc,
+            name: file.name,
+            at: Date.now(),
+            exported: false,
+          });
+          save();
+          toast(doc.items.length + " productos importados");
+        } catch (err) {
+          ask(
+            "No se pudo importar el archivo",
+            (err instanceof TypeError
+              ? "El archivo no está guardado en UTF-8."
+              : err.message) + "\n\nNo se cambió nada.",
+            "Entendido",
+            true,
+          );
+        }
+      };
+      $("fDir").onchange = () => {
+        photos.forEach((f) => URL.revokeObjectURL(f.url));
+        photos = new Map();
+        for (const file of $("fDir").files) {
+          if (!/\.(webp|jpe?g|png|gif|avif|svg)$/i.test(file.name)) continue;
+          const rel = file.webkitRelativePath || file.name;
+          const m = rel.match(/(?:^|\/)(fotos\/.*)$/i);
+          if (m) photos.set(m[1], { file, url: URL.createObjectURL(file) });
+        }
+        if (!photos.size)
+          return toast(
+            "No encontré fotos. Elegí la carpeta «fotos» de la tienda.",
+            true,
+          );
+        render();
+        if ($("dEdit").open) preview();
+        toast(photos.size + " fotos vinculadas");
+      };
+      $("bNew").onclick = () => openForm(null);
+      $("bExp").onclick = async () => {
+        let text, s;
+        try {
+          text = build(state.doc);
+          verify(text, state.doc);
+          s = summary();
+        } catch (err) {
+          return ask(
+            "No se exportó",
+            "El control de seguridad falló: " + err.message,
+            "Entendido",
+            true,
+          );
+        }
+        const dup = dupIds(),
+          rev = state.doc.items.filter(
+            (i) => problems(i.data, dup).length,
+          ).length;
+        const list = (a) =>
+          a.length
+            ? ": " + a.slice(0, 15).join(", ") + (a.length > 15 ? "…" : "")
+            : "";
+        const ok = await ask(
+          "Descargar productos.js",
+          state.doc.items.length +
+            " productos en total.\n" +
+            "Agregados: " +
+            s.nuevos.length +
+            list(s.nuevos.map((i) => i.data.id)) +
+            "\n" +
+            "Modificados: " +
+            s.mod.length +
+            list(s.mod.map((i) => i.data.id)) +
+            "\n" +
+            "Eliminados: " +
+            s.borrados.length +
+            list(s.borrados) +
+            (rev
+              ? "\n\nHay " + rev + " productos marcados «Para revisar»."
+              : ""),
+          "Descargar",
+        );
+        if (!ok) return;
+        download(
+          new Blob([text], { type: "text/javascript;charset=utf-8" }),
+          "productos.js",
+        );
+        state.exported = true;
+        save();
+        toast("productos.js descargado");
+      };
+      $("bReset").onclick = async () => {
+        if (
+          !(await ask(
+            "Descartar cambios",
+            "Se vuelve al archivo tal como lo importaste. No se puede deshacer.",
+            "Descartar",
+          ))
+        )
+          return;
+        load({
+          original: state.original,
+          doc: parseFile(state.original),
+          name: state.name,
+          at: Date.now(),
+          exported: false,
+        });
+        save();
+      };
+      $("bRec").onclick = () => {
+        load(stored());
+        toast("Trabajo recuperado");
+      };
+      $("bDrop").onclick = async () => {
+        if (
+          !(await ask(
+            "Descartar trabajo guardado",
+            "Se borran los cambios guardados en este navegador.",
+            "Descartar",
+          ))
+        )
+          return;
+        localStorage.removeItem(KEY);
+        $("recover").hidden = true;
+      };
+      ["q", "fCat", "fEst"].forEach((id) =>
+        $(id).addEventListener("input", render),
+      );
+      (function start() {
+        fillCats();
+        render();
+        const s = stored();
+        if (s) {
+          $("recTxt").textContent =
+            "Hay trabajo guardado de «" +
+            s.name +
+            "» (" +
+            new Date(s.at).toLocaleString("es-AR") +
+            "), con " +
+            s.doc.items.length +
+            " productos. Si ya reemplazaste el archivo de la tienda o lo cambiaste por fuera del panel, importalo de nuevo.";
+          $("recover").hidden = false;
+        }
+      })();
     </script>
   </body>
 </html>
